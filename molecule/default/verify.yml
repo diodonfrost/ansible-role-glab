@@ -11,3 +11,12 @@
         that:
           - glab_version_result.rc == 0
         success_msg: "All tests passed"
+      when: lookup('env', 'glab_version') == "latest"
+
+    - name: Linux | Verify commands outputs
+      ansible.builtin.assert:
+        that:
+          - glab_version_result.rc == 0
+          - lookup('env', 'glab_version') | regex_replace('^v', '') in glab_version_result.stdout
+        success_msg: "All tests passed"
+      when: lookup('env', 'glab_version') != "latest"
