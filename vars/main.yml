@@ -9,4 +9,8 @@ _base_arch:
   armv7l: 'armv6'
   armv6l: 'armv6'
 
-_default_glab_checksum_url: "https://gitlab.com/gitlab-org/cli/-/releases/{{ glab_version_to_install }}/downloads/checksums.txt"
+_glab_arch: "{{ _base_arch[ansible_facts['architecture']] }}"
+
+_glab_release_url: "https://gitlab.com/gitlab-org/cli/-/releases/{{ glab_version_to_install }}/downloads"
+
+_default_glab_checksum_url: "{{ _glab_release_url }}/checksums.txt"
