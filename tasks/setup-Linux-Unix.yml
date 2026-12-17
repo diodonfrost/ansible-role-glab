@@ -27,7 +27,7 @@
   ansible.builtin.get_url:
     url: "{{ glab_pkg_url }}"
     dest: "/tmp/glab/glab_{{ glab_version_to_install }}.tar.gz"
-    checksum: "{{ ('sha256:' + glab_checksum_url) if glab_checksum_verify else omit }}"
+    checksum: "{{ ('sha256:' + glab_checksum_url) if glab_checksum_verify | bool else omit }}"
     mode: '0644'
   check_mode: false
 
