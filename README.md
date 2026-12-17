@@ -7,7 +7,7 @@ This role provide a compliance for install glab on your target host.
 
 ## Requirements
 
-None.
+This role requires ansible-core 2.19 or later.
 
 ## Role Variables
 
@@ -54,7 +54,7 @@ This is a sample playbook file for deploying the Ansible Galaxy glab role in a l
     - role: diodonfrost.glab
 ```
 
-This role can also install a specific version of glab.
+This role can also install a specific version of glab, v1.47.0 or later.
 
 ```yaml
 ---
@@ -63,7 +63,7 @@ This role can also install a specific version of glab.
   roles:
     - role: diodonfrost.glab
       vars:
-        glab_version: v1.31.0
+        glab_version: v1.140.0
 ```
 
 ## Local Testing
