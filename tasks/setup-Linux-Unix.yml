@@ -17,30 +17,21 @@
     glab_version_to_install: "{{ glab_version }}"
   when: glab_version != 'latest'
 
-- name: Linux/Unix | Create TMP Folder
-  ansible.builtin.file:
-    path: "/tmp/glab/"
-    state: directory
-    mode: '0755'
-
 - name: Linux/Unix | Download Glab archive
   ansible.builtin.get_url:
     url: "{{ glab_pkg_url }}"
-    dest: "/tmp/glab/glab_{{ glab_version_to_install }}.tar.gz"
+    dest: "/tmp/glab_{{ glab_version_to_install }}.tar.gz"
     checksum: "{{ ('sha256:' + glab_checksum_url) if glab_checksum_verify | bool else omit }}"
     mode: '0644'
   check_mode: false
 
-- name: Linux/Unix | Extract Glab in the TMP Folder
-  ansible.builtin.unarchive:
-    src: "/tmp/glab/glab_{{ glab_version_to_install }}.tar.gz"
-    dest: "/tmp/glab/"
-    remote_src: true
-    creates: "/tmp/glab/bin/glab"
-
 - name: Linux/Unix | Install Glab
-  ansible.builtin.copy:
-    src: "/tmp/glab/bin/glab"
+  ansible.builtin.unarchive:
+    src: "/tmp/glab_{{ glab_version_to_install }}.tar.gz"
     dest: "{{ glab_bin_directory }}"
-    mode: '0755'
     remote_src: true
+    include:
+      - bin/glab
+    extra_opts:
+      - --strip-components=1
+    mode: '0755'
